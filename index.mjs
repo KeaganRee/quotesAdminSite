@@ -124,7 +124,7 @@ app.post('/updateAuthor', async (req, res) => {
               profession = ?,
               country = ?,
               portrait = ?,
-              bio = ?
+              biography = ?
               WHERE authorId = ?
               `;
    let sqlParams = [firstName, lastName, dob, dod, sex, profession, country, portrait, bio, authorId];              
