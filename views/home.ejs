@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include("partials/head.ejs") %>
+</head>
+<body class="m-5">
+    
+    <h1> Admin Section </h1>
+
+    <%- include("partials/nav.ejs") %>
+
+
+    <form action="/addAuthor" method="GET">
+        <button> Add Author </button>
+    </form>
+
+    <br>
+
+    <form action="/addQuotes">
+        <button> Add Quote</button>
+    </form>
+
+    <br>
+
+    <form action="/authors" method="GET">
+        <button> All Authors </button>
+    </form>
+
+    <br>
+
+    <form action="/quotes">
+        <button> All Quotes </button>
+    </form>
+
+
+</body>
+</html>

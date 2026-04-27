@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include("partials/head.ejs") %>
+</head>
+<body class="m-5">
+    <h1> Update Quote </h1>
+
+    <%- include("partials/nav.ejs") %>
+
+    Category: <%=quoteInfo[0].category%> <br>
+    AuthorId: <%=quoteInfo[0].authorId%> <br>
+    QuoteId: <%=quoteInfo[0].quoteId%> <br>
+    
+    <form action="/updateQuote" method="POST">
+
+        <input type="hidden" name="quoteId" value="<%=quoteInfo[0].quoteId%>">
+
+        Quote: <textarea name="quote"><%=quoteInfo[0].quote%></textarea><br>
+
+        Category: 
+        <select name="category" value="<%=quoteInfo[0].category%>">
+            <!-- List of categories must come from the db -->
+            <option value="">Select Category</option>
+            <% for (let i of categories) { %>
+                <option 
+                <%=(i.category == quoteInfo[0].category)?"selected":""%>
+                    value ="<%=i.category%>"><%=i.category%></option>
+            <% } %>
+        </select>
+        <br>
+
+        Author: 
+        <select name="authorId">
+            <!-- List of authors must come from the db -->
+            <option value="">Select Author</option>
+            <% for (let i of authorList) { %>
+                <option
+                <%=(quoteInfo[0].authorId == i.authorId)?"selected":""%>
+                 value="<%=i.authorId%>"> <%=i.firstName%> <%=i.lastName%>
+            <% } %>
+        </select>
+        <br>
+
+        <button class="btn btn-primary"> Update Quote! </button>
+
+    </form>
+
+</body>
+</html>

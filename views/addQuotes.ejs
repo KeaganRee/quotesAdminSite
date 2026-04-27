@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include("partials/head.ejs") %>
+</head>
+<body class="m-5">
+    <h1> Adding a New Quote</h1>
+
+    <%- include("partials/nav.ejs") %>
+
+    <form action="/addQuotes" method="POST">
+        
+        <div class="m-2">Quote: <textarea name="quote"></textarea></div>
+
+
+        <div class="m-2">Category: 
+        <select name="category">
+            <option value="">Select Category</option>
+            <% for (let i of categories) { %>
+                <option
+                    value ="<%=i.category%>"><%=i.category%></option>
+            <% } %>
+        </select></div>
+        
+
+
+        <div class="m-2">Author: 
+        <select name="authorId">
+            <option value="">Select Author</option>
+            <% for (let i of authorList) { %>
+                <option
+                 value="<%=i.authorId%>"> <%=i.firstName%> <%=i.lastName%></option>
+            <% } %>
+        </select></div>
+
+
+        <button class="btn btn-primary"> Add Quote! </button>
+
+    </form>
+
+
+</body>
+</html>
