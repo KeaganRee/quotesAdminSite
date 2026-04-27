@@ -178,7 +178,7 @@ app.post('/addAuthor', async (req, res) => {
 
     const [rows] = await pool.query(sql, sqlParams);
 
-   res.redirect('/');
+   res.redirect('/home');
 
 });
 
@@ -215,7 +215,7 @@ app.post('/addQuotes', async (req, res) => {
 
    const [rows] = await pool.query(sql, sqlParams);
 
-   res.redirect('/');
+   res.redirect('/home');
 
 });
 
